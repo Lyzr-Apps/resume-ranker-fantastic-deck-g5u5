@@ -1,0 +1,89 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Recruiter Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "resume_screening_agent",
+        "type": "Agent",
+        "label": "Resume Screening Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a2fa8048ec00882c2a195f",
+        "agent_config": {
+          "name": "Resume Screening Agent",
+          "description": "Analyzes uploaded resumes against the job description, scores candidates on skills match, experience level, education credentials, cultural fit indicators, and deal-breakers. Outputs a ranked list with per-criterion scores and summary reasoning.",
+          "agent_role": "Expert recruitment analyst specializing in resume screening and candidate evaluation",
+          "agent_goal": "Analyze resumes against job descriptions and produce detailed scoring breakdowns across 5 criteria to rank candidates accurately",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "tool_configs": [],
+          "managed_agents": [],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "interview_scheduling_agent",
+        "type": "Agent",
+        "label": "Interview Scheduling Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a2fa9402d22f6533d62ddd",
+        "agent_config": {
+          "name": "Interview Scheduling Agent",
+          "description": "Takes shortlisted candidate list, checks hiring manager Google Calendar for availability, proposes 3-5 available time slots, and creates calendar events upon confirmation. Sends scheduling details.",
+          "agent_role": "Intelligent interview scheduling coordinator with calendar management expertise",
+          "agent_goal": "Efficiently schedule interviews by checking calendar availability and proposing optimal time slots for hiring managers and candidates",
+          "provider_id": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "tool_configs": [
+            {
+              "tool_name": "GOOGLECALENDAR",
+              "tool_source": "composio",
+              "action_names": [
+                "GOOGLECALENDAR_LIST_CALENDARS",
+                "GOOGLECALENDAR_FIND_FREE_SLOTS",
+                "GOOGLECALENDAR_CREATE_EVENT"
+              ],
+              "persist_auth": true,
+              "server_id": "",
+              "provider_uuid": "6980d819100ddff45dec4e82"
+            }
+          ],
+          "managed_agents": [],
+          "image_output_config": null,
+          "voice_config": null,
+          "file_output": false
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Results Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "resume_screening_agent"
+      },
+      {
+        "source": "resume_screening_agent",
+        "target": "interview_scheduling_agent"
+      },
+      {
+        "source": "interview_scheduling_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

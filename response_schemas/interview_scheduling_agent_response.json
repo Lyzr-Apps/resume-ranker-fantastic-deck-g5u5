@@ -1,0 +1,54 @@
+{
+  "agent_name": "Interview Scheduling Agent",
+  "agent_id": "69a2fa9402d22f6533d62ddd",
+  "description": "Takes shortlisted candidate list, checks hiring manager Google Calendar for availability, proposes 3-5 available time slots, and creates calendar events upon confirmation. Sends scheduling details.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "status": "string",
+        "proposed_slots": [
+          {
+            "date": "string",
+            "start_time": "string",
+            "end_time": "string",
+            "duration_minutes": "number"
+          }
+        ],
+        "confirmed_slot": "string",
+        "calendar_event_id": "string",
+        "notes": "string"
+      }
+    ],
+    "hiring_manager_email": "string",
+    "total_scheduled": "number",
+    "scheduling_summary": "string"
+  },
+  "example_response": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "status": "sample string",
+        "proposed_slots": [
+          {
+            "date": "sample string",
+            "start_time": "sample string",
+            "end_time": "sample string",
+            "duration_minutes": 0
+          }
+        ],
+        "confirmed_slot": "sample string",
+        "calendar_event_id": "sample string",
+        "notes": "sample string"
+      }
+    ],
+    "hiring_manager_email": "sample string",
+    "total_scheduled": 0,
+    "scheduling_summary": "sample string"
+  }
+}

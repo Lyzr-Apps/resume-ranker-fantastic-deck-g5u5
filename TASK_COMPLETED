@@ -1,0 +1,6 @@
+UI generation complete.
+Files created:
+- app/page.tsx (composition shell with sidebar nav, shared state, ErrorBoundary, theme, sample data)
+- app/sections/ScreeningDashboard.tsx (JD input + resume upload + Screen & Rank)
+- app/sections/CandidateReview.tsx (ranked candidate cards + shortlisting + schedule trigger)
+- app/sections/InterviewTracker.tsx (scheduling status + proposed/confirmed slots)

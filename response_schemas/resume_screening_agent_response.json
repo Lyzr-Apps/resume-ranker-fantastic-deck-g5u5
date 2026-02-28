@@ -1,0 +1,52 @@
+{
+  "agent_name": "Resume Screening Agent",
+  "agent_id": "69a2fa8048ec00882c2a195f",
+  "description": "Analyzes uploaded resumes against the job description, scores candidates on skills match, experience level, education credentials, cultural fit indicators, and deal-breakers. Outputs a ranked list with per-criterion scores and summary reasoning.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidates": [
+      {
+        "name": "string",
+        "email": "string",
+        "overall_score": "number",
+        "skills_match": "number",
+        "experience_level": "number",
+        "education": "number",
+        "cultural_fit": "number",
+        "deal_breakers": "number",
+        "summary": "string",
+        "years_of_experience": "string",
+        "key_skills": [
+          "string"
+        ]
+      }
+    ],
+    "job_title": "string",
+    "total_candidates": "number",
+    "screening_summary": "string"
+  },
+  "example_response": {
+    "candidates": [
+      {
+        "name": "sample string",
+        "email": "sample string",
+        "overall_score": 0,
+        "skills_match": 0,
+        "experience_level": 0,
+        "education": 0,
+        "cultural_fit": 0,
+        "deal_breakers": 0,
+        "summary": "sample string",
+        "years_of_experience": "sample string",
+        "key_skills": [
+          "sample string"
+        ]
+      }
+    ],
+    "job_title": "sample string",
+    "total_candidates": 0,
+    "screening_summary": "sample string"
+  }
+}
